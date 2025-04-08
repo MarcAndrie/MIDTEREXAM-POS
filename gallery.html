@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery-SweetCreations-Custom Cake</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        .cursive-font {
+            font-family: 'Dancing Script', cursive;
+        }
+        .gallery-item {
+            display: none;
+            break-inside: avoid;
+            margin-bottom: 1rem;
+            transition: all 0.3s ease;
+        }
+        .gallery-item.show {
+            display: block;
+        }
+        .gallery-grid {
+            column-count: 1;
+            column-gap: 1rem;
+        }
+        @media (min-width: 768px) {
+            .gallery-grid {
+                column-count: 2;
+            }
+        }
+        @media (min-width: 1024px) {
+            .gallery-grid {
+                column-count: 3;
+            }
+        }
+        .gallery-item img {
+            width: 100%;
+            height: auto;
+            border-radius: 0.5rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .gallery-item:hover img {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.2);
+        }
+        .filter-button {
+            transition: all 0.3s ease;
+        }
+        .filter-button.active {
+            background-color: #ec4899;
+            color: white;
+        }
+        @keyframes bounce {
+          0%, 100% {
+            transform: translateY(0);
+          }
+          50% {
+            transform: translateY(-10px);
+          }
+        }
+        @keyframes pulse {
+          0%, 100% {
+            box-shadow: 0 0 0 rgba(236, 72, 153, 0.7);
+          }
+          50% {
+            box-shadow: 0 0 20px rgba(236, 72, 153, 0.7);
+          }
+        }
+        .animate-pulse {
+          animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        .animate-bounce {
+          animation: bounce 1s infinite;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 font-sans">
+    <div id="floatingOrderBtn" class="fixed bottom-6 right-6 hidden z-50 transition-all duration-500 transform">
+        <button onclick="window.location.href='pos.html'" class="bg-pink-600 hover:bg-pink-700 text-white font-bold py-3 px-6 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 flex items-center animate-pulse">
+          <span>Order Now</span>
+          <svg class="ml-2 w-5 h-5 transition-transform duration-300 transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+          </svg>
+        </button>
+    </div>
+    <header class="bg-white shadow-md py-4 rounded-b-3xl">
+        <div class="container mx-auto px-4 flex justify-between items-center">
+            <h1 class="text-2xl font-bold text-pink-800 cursive-font transition-all duration-300 hover:text-pink-600 cursor-pointer">
+                Sweet Creations
+            </h1>
+            <nav class="hidden md:flex space-x-6">
+                <a href="index.html#home" class="text-pink-600 hover:text-pink-800 hover:underline transition duration-300">Home</a>
+                <a href="gallery.html" class="text-pink-600 hover:text-pink-800 hover:underline transition duration-300">Gallery</a>
+                <a href="index.html#about" class="text-pink-600 hover:text-pink-800 hover:underline transition duration-300">About Us</a>
+                <a href="index.html#contact" class="text-pink-600 hover:text-pink-800 hover:underline transition duration-300">Contact</a>
+            </nav>
+            <button class="bg-pink-500 hover:bg-pink-700 text-white font-bold py-2 px-6 rounded-full focus:outline-none focus:shadow-outline transition-shadow duration-300 hover:shadow-lg" onclick="window.location.href='pos.html'">
+              Order Now
+            </button>
+            <button id="mobileMenuBtn" class="md:hidden text-pink-600">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                </svg>
+            </button>      
+        </div>
+        <div id="mobileMenu" class="hidden md:hidden px-4 py-2">
+            <div class="flex flex-col space-y-2">
+                <a href="index.html#home" class="text-pink-600 hover:text-pink-800 hover:underline transition duration-300">Home</a>
+                <a href="gallery.html" class="text-pink-600 hover:text-pink-800 hover:underline transition duration-300">Gallery</a>
+                <a href="index.html#about" class="text-pink-600 hover:text-pink-800 hover:underline transition duration-300">About Us</a>
+                <a href="index.html#contact" class="text-pink-600 hover:text-pink-800 hover:underline transition duration-300">Contact</a>
+            </div>
+        </div>
+    </header>
+
+    <section class="py-12 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-bold text-center text-pink-600 mb-8 cursive-font">Our Cake Gallery</h2>
+
+            <div class="mb-8 text-center flex flex-wrap justify-center gap-2">
+                <button class="filter-button active px-4 py-2 rounded-full text-gray-700 bg-gray-200 hover:bg-pink-300 focus:outline-none focus:ring focus:ring-pink-300" data-category="all">All</button>
+                <button class="filter-button px-4 py-2 rounded-full text-gray-700 bg-gray-200 hover:bg-pink-300 focus:outline-none focus:ring focus:ring-pink-300" data-category="icing-cake">Icing Cakes</button>
+                <button class="filter-button px-4 py-2 rounded-full text-gray-700 bg-gray-200 hover:bg-pink-300 focus:outline-none focus:ring focus:ring-pink-300" data-category="fondant-cake">Fondant Cakes</button>
+                <button class="filter-button px-4 py-2 rounded-full text-gray-700 bg-gray-200 hover:bg-pink-300 focus:outline-none focus:ring focus:ring-pink-300" data-category="valentines-cake">Valentine's Cakes</button>
+                <button class="filter-button px-4 py-2 rounded-full text-gray-700 bg-gray-200 hover:bg-pink-300 focus:outline-none focus:ring focus:ring-pink-300" data-category="christmas-cake">Christmas Cakes</button>
+                <button class="filter-button px-4 py-2 rounded-full text-gray-700 bg-gray-200 hover:bg-pink-300 focus:outline-none focus:ring focus:ring-pink-300" data-category="new-year-cake">New Year Cakes</button>
+                <button class="filter-button px-4 py-2 rounded-full text-gray-700 bg-gray-200 hover:bg-pink-300 focus:outline-none focus:ring focus:ring-pink-300" data-category="cupcake">Cupcakes</button>
+                <button class="filter-button px-4 py-2 rounded-full text-gray-700 bg-gray-200 hover:bg-pink-300 focus:outline-none focus:ring focus:ring-pink-300" data-category="cookies">Cookies</button>
+            </div>
+
+            <div class="gallery-grid">
+                <div class="gallery-item" data-category="icing-cake">
+                    <img src="https://images.pexels.com/photos/1829423/pexels-photo-1829423.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="Icing Cake 1">
+                </div>
+                <div class="gallery-item" data-category="fondant-cake">
+                    <img src="https://images.pexels.com/photos/2531546/pexels-photo-2531546.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="Fondant Cake 1">
+                </div>
+                <div class="gallery-item" data-category="valentines-cake">
+                    <img src="https://images.pexels.com/photos/1120970/pexels-photo-1120970.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Valentine's Cake 1">
+                </div>
+                <div class="gallery-item" data-category="christmas-cake">
+                    <img src="https://images.pexels.com/photos/6210848/pexels-photo-6210848.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="Christmas Cake 1">
+                </div>
+                <div class="gallery-item" data-category="new-year-cake">
+                    <img src="https://images.pexels.com/photos/5716784/pexels-photo-5716784.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="New Year Cake 1">
+                </div>
+                <div class="gallery-item" data-category="cupcake">
+                    <img src="https://images.pexels.com/photos/853004/pexels-photo-853004.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="Cupcake 1">
+                </div>
+                <div class="gallery-item" data-category="icing-cake">
+                    <img src="https://images.pexels.com/photos/2144200/pexels-photo-2144200.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="Icing Cake 2">
+                </div>
+                <div class="gallery-item" data-category="fondant-cake">
+                    <img src="https://images.pexels.com/photos/1702373/pexels-photo-1702373.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="Fondant Cake 2">
+                </div>
+                <div class="gallery-item" data-category="valentines-cake">
+                    <img src="https://images.pexels.com/photos/7180854/pexels-photo-7180854.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="Valentine's Cake 2">
+                </div>
+                <div class="gallery-item" data-category="christmas-cake">
+                    <img src="https://images.pexels.com/photos/5813730/pexels-photo-5813730.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="Christmas Cake 2">
+                </div>
+                <div class="gallery-item" data-category="new-year-cake">
+                    <img src="https://img.freepik.com/free-photo/high-angle-tasty-cake-new-year_23-2149528327.jpg?t=st=1744089240~exp=1744092840~hmac=e8684bb3ef111caf22b9963f02b1334a98ce7b1846da203a5494b53c818fa3e0&w=1380" alt="New Year Cake 2">
+                </div>
+                <div class="gallery-item" data-category="cookies">
+                    <img src="https://images.pexels.com/photos/4110541/pexels-photo-4110541.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="Cookies 1">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-gray-800 text-white py-4 text-center mt-12">
+        <div class="container mx-auto px-4">
+            <p>&copy; 2025 Sweet Creations. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        document.getElementById('mobileMenuBtn').addEventListener('click', function() {
+            const mobileMenu = document.getElementById('mobileMenu');
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Gallery filtering
+        const filterButtons = document.querySelectorAll('.filter-button');
+        const galleryItems = document.querySelectorAll('.gallery-item');
+
+        // Initialize all items as visible
+        galleryItems.forEach(item => {
+            item.classList.add('show');
+        });
+
+        filterButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                // Update active state on buttons
+                filterButtons.forEach(btn => btn.classList.remove('active'));
+                this.classList.add('active');
+                
+                const category = this.getAttribute('data-category');
+                
+                galleryItems.forEach(item => {
+                    if (category === 'all' || item.getAttribute('data-category') === category) {
+                        item.classList.add('show');
+                    } else {
+                        item.classList.remove('show');
+                    }
+                });
+            });
+        });
+          // Function to handle scroll events
+          window.addEventListener('scroll', function() {
+        const navigationHeight = document.querySelector('header').offsetHeight;
+        const floatingBtn = document.getElementById('floatingOrderBtn');
+        
+        // Show button with animation when scrolled past the navigation
+        if (window.scrollY > navigationHeight) {
+          if (floatingBtn.classList.contains('hidden')) {
+            floatingBtn.classList.remove('hidden');
+            floatingBtn.classList.add('flex');
+            
+            // Entry animation
+            floatingBtn.classList.add('scale-0');
+            setTimeout(() => {
+              floatingBtn.classList.remove('scale-0');
+              floatingBtn.classList.add('scale-100');
+              // Add bounce effect
+              setTimeout(() => {
+                floatingBtn.classList.add('scale-110');
+                setTimeout(() => {
+                  floatingBtn.classList.remove('scale-110');
+                  floatingBtn.classList.add('scale-100');
+                  
+                  // Start the attention-getting animation after initial appearance
+                  setTimeout(() => {
+                    startPulseAnimation();
+                  }, 1000);
+                }, 100);
+              }, 300);
+            }, 10);
+          }
+        } else {
+          if (!floatingBtn.classList.contains('hidden')) {
+            // Exit animation
+            floatingBtn.classList.remove('scale-100');
+            floatingBtn.classList.add('scale-0');
+            
+            setTimeout(() => {
+              floatingBtn.classList.add('hidden');
+              floatingBtn.classList.remove('flex', 'scale-0');
+            }, 300);
+          }
+        }
+      });
+      
+      // Variable to track if button is pulsing
+      let isPulsing = false;
+      let pulseInterval;
+      
+      // Function to start the pulse animation
+      function startPulseAnimation() {
+        if (isPulsing) return;
+        
+        isPulsing = true;
+        const btn = document.getElementById('floatingOrderBtn').querySelector('button');
+        
+        // Remove existing animation if any
+        btn.classList.remove('animate-pulse');
+        
+        // Create a pulsing effect every few seconds
+        pulseInterval = setInterval(() => {
+          btn.classList.add('animate-pulse');
+          
+          setTimeout(() => {
+            btn.classList.remove('animate-pulse');
+          }, 2000);
+        }, 5000); // Pulse every 5 seconds
+      }
+      
+      // Add hover effects
+      document.addEventListener('DOMContentLoaded', function() {
+        const btn = document.getElementById('floatingOrderBtn').querySelector('button');
+        
+        btn.addEventListener('mouseover', function() {
+          this.classList.add('scale-105');
+          this.querySelector('svg').classList.add('translate-x-1');
+        });
+        
+        btn.addEventListener('mouseout', function() {
+          this.classList.remove('scale-105');
+          this.querySelector('svg').classList.remove('translate-x-1');
+        });
+      });
+    </script>
+</body>
+</html>
